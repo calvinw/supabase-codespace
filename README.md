@@ -127,7 +127,7 @@ so the same accounts work in both.
 
 ## Make It Better
 
-Pick **one feature from Part 1** and **one from Part 2**, then do **Part 3**.
+Pick **one feature from Part 1** and **one from Part 2**.
 Give each prompt to the agent. The page in the browser updates by itself
 after each change. Try each feature before you go on to the next part.
 
@@ -141,10 +141,6 @@ after each change. Try each feature before you go on to the next part.
 
 - Feature 4: Due date
 - Feature 5: Priority
-
-**Part 3: Add a New Table**
-
-- Feature 6: Display name
 
 ### Part 1: Change the Page
 
@@ -197,27 +193,6 @@ Add a priority (Low, Medium or High) to each todo, show it as a colored label, a
 Afterwards, open **Table Editor → todos** in the Supabase dashboard and find
 the new column.
 
-### Part 3: Add a New Table
-
-This needs a new table that is linked to another table with a
-**foreign key**.
-
-**Feature 6: Display name**
-
-Paste this to your agent:
-
-```default
-Add a profiles table where each user can set a display name, and show it in the header instead of their email.
-```
-
-Afterwards, find the new table in the **Table Editor**.
-
-Paste this to your agent:
-
-```default
-Explain the new table: what its primary key is, what its foreign key points to, and how it keeps each person's data private.
-```
-
 ### Publish Your Changes
 
 Paste this to your agent:
@@ -226,7 +201,7 @@ Paste this to your agent:
 Save my changes, push them to GitHub, and tell me when my website is updated.
 ```
 
-Open your website and check that all three features work there too.
+Open your website and check that both features work there too.
 
 ## Running the App Again
 

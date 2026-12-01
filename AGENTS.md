@@ -230,18 +230,5 @@ When the student asks for changes ("make the button pink", "add a due
 date"), make them in `app/` (and a new migration if the database needs a new
 column), check with `npm run build`, and tell them to look at the page.
 
-The README's **Make It Better** has three parts: a page-only change, a new
-column in `todos`, and a new table (a display name). For the display name,
-write one new migration that:
-
-- creates a `profiles` table with `id uuid primary key references
-  auth.users (id) on delete cascade` and a `display_name text` column.
-- turns on row level security and adds select, insert and update policies
-  like the `todos` ones, comparing `auth.uid()` with `id`, so each user can
-  only see and change their own profile.
-
-Add a small form where the user types a name and saves it (insert the row
-the first time, update it after), and show the display name in the header,
-falling back to the email when none is set. Put the new data functions in
-`src/lib/` next to `todos.js`. Explain the primary key and the foreign key
-in plain words when you're done.
+The README's **Make It Better** has two parts: a page-only change, and a
+new column in `todos` (add it with a new migration, as above).
