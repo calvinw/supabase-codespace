@@ -71,7 +71,7 @@ runs Vite in the background (log in `dev-server.log`), waits for it, and
 prints the link to open. Give the student that link, and tell them they can
 also open it from the **Ports** tab (port 5173). Vite reloads the page by
 itself when you change files; run the script again only if the server
-stopped, or you changed `vite.config.js`, `.env.local` or installed
+stopped, or you changed `vite.config.js`, `app/.env` or installed
 packages. `./setup_dev_server.sh stop` stops it.
 
 Never run `npm run dev` directly in the foreground: it never finishes and
@@ -153,12 +153,16 @@ already pushed.
 1. In `app/`, `npm install @supabase/supabase-js`.
 2. Get the project URL (`https://PROJECT_REF.supabase.co`) and the
    publishable key from `supabase projects api-keys` (never use or print a
-   secret key; don't pass `--reveal`). Write them in `app/.env.local`:
+   secret key; don't pass `--reveal`). Write them in `app/.env`:
 
    ```default
    VITE_SUPABASE_URL=https://PROJECT_REF.supabase.co
    VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
    ```
+
+   This file is committed on purpose (the repo's `.gitignore` allows it):
+   the GitHub Pages build needs these two values, and they are public
+   anyway. Never put anything secret in it.
 
 3. Create `app/src/lib/supabase.js` that calls `createClient` with
    `import.meta.env.VITE_SUPABASE_URL` and
@@ -181,7 +185,7 @@ already pushed.
    Remove the "Practice mode" note from `AuthCard.jsx`.
 7. Reload the todos whenever the signed-in user changes, so one person never
    sees another's list.
-8. Restart the dev server (it reads `.env.local` only when it starts) and
+8. Restart the dev server (it reads `app/.env` only when it starts) and
    give the student the link.
 
 Sign-up only works right away if **Confirm email** is turned off in their
@@ -197,6 +201,30 @@ out, sign up as a second one (a made-up email is fine with Confirm email
 off) and see an empty list. Then show them where the data lives: Supabase
 dashboard → **Table Editor → todos** (each row has the `user_id` of its
 owner) and **Authentication → Users**.
+
+## Publishing on GitHub Pages
+
+`.github/workflows/deploy.yml` builds `app/` and publishes it every time
+the student pushes to `main`. It only works once they turn Pages on:
+**Settings → Pages → Build and deployment → Source: GitHub Actions**. Then
+the site is at `https://USERNAME.github.io/REPO-NAME/` (also shown on the
+Settings → Pages screen and in the workflow run).
+
+When they ask to publish: check `npm run build` passes, commit their
+changes with a short message, and `git push`. Then check the run with
+`gh run list --workflow deploy.yml --limit 1` and `gh run watch`. If it
+fails at "configure-pages" or "deploy", Pages is not turned on yet: tell
+them how, then rerun it (`gh run rerun --failed`, or **Actions → Deploy to
+GitHub Pages → Run workflow**). Give them the site link when it's done.
+
+The workflow sets `BASE_PATH` to `/REPO-NAME/` (used as Vite's `base` and
+the router's `basename`), and copies `index.html` to `404.html` so addresses
+like `/signin` work on reload. Keep those when you change `vite.config.js`
+or `main.jsx`.
+
+The published site uses the same Supabase project as the codespace, so
+accounts and todos are shared between the two. With email confirmation off,
+no Supabase redirect settings are needed.
 
 ## Changes after that
 

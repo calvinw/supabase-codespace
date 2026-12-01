@@ -96,6 +96,25 @@ Connect the app to Supabase: make sign up, sign in and sign out really work with
 Explain how my app keeps each person's todos private, even though anyone can see the app's code in their browser.
 ```
 
+## Step 6: Put It on the Web
+
+Your repo can publish the app as a website with **GitHub Pages**, so anyone
+can open it, sign up and keep a todo list.
+
+1. Turn it on (once): in your repo on GitHub, go to **Settings → Pages**,
+   and under **Build and deployment → Source** choose **GitHub Actions**.
+2. Ask the agent:
+
+   ```default
+   Save my changes, push them to GitHub, and tell me when my website is published and its link.
+   ```
+
+Your site is at `https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/`. After
+this, every push to GitHub publishes the newest version by itself.
+
+The website uses the same Supabase database as the app in your codespace,
+so the same accounts work in both.
+
 ## Make It Better
 
 Tell the agent what to change, for example:

@@ -5,3 +5,4 @@ dist/
 .env
 supabase/.temp/
 .env.local
+!app/.env
