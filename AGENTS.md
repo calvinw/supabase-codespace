@@ -231,20 +231,17 @@ date"), make them in `app/` (and a new migration if the database needs a new
 column), check with `npm run build`, and tell them to look at the page.
 
 The README's **Make It Better** has three parts: a page-only change, a new
-column in `todos`, and a new table. For a new table, write one new
-migration that:
+column in `todos`, and a new table (a display name). For the display name,
+write one new migration that:
 
-- gives it a primary key, and links it with a foreign key: a `lists` table
-  has `user_id uuid not null default auth.uid() references auth.users (id)
-  on delete cascade`, and `todos` gets a `list_id` column that `references
-  public.lists (id) on delete cascade`; a `profiles` table uses `id uuid
-  primary key references auth.users (id) on delete cascade` and a
-  `display_name` column.
-- turns on row level security and adds policies like the `todos` ones, so
-  each user can only see and change their own rows (for `profiles`, compare
-  `auth.uid()` with `id`).
+- creates a `profiles` table with `id uuid primary key references
+  auth.users (id) on delete cascade` and a `display_name text` column.
+- turns on row level security and adds select, insert and update policies
+  like the `todos` ones, comparing `auth.uid()` with `id`, so each user can
+  only see and change their own profile.
 
-Keep existing todos working: if `list_id` is required, give existing users
-a default list, or allow it to be empty. Put the new data functions in
+Add a small form where the user types a name and saves it (insert the row
+the first time, update it after), and show the display name in the header,
+falling back to the email when none is set. Put the new data functions in
 `src/lib/` next to `todos.js`. Explain the primary key and the foreign key
 in plain words when you're done.

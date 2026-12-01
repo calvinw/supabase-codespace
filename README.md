@@ -127,9 +127,9 @@ so the same accounts work in both.
 
 ## Make It Better
 
-Pick **one feature from each part** below and give its prompt to the agent.
-The page in the browser updates by itself after each change. Try each
-feature before you go on to the next part.
+Pick **one feature from Part 1** and **one from Part 2**, then do **Part 3**.
+Give each prompt to the agent. The page in the browser updates by itself
+after each change. Try each feature before you go on to the next part.
 
 **Part 1: Change the Page**
 
@@ -144,8 +144,7 @@ feature before you go on to the next part.
 
 **Part 3: Add a New Table**
 
-- Feature 6: Lists (like School and Work)
-- Feature 7: Display name
+- Feature 6: Display name
 
 ### Part 1: Change the Page
 
@@ -200,18 +199,10 @@ the new column.
 
 ### Part 3: Add a New Table
 
-These need a new table that is linked to another table with a
-**foreign key**. Pick one:
+This needs a new table that is linked to another table with a
+**foreign key**.
 
-**Feature 6: Lists**
-
-Paste this to your agent:
-
-```default
-Add a lists table so I can group my todos into lists like School and Work. Each todo belongs to one list, and each user only sees their own lists.
-```
-
-**Feature 7: Display name**
+**Feature 6: Display name**
 
 Paste this to your agent:
 
