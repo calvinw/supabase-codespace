@@ -131,6 +131,22 @@ Pick **one feature from each part** below and give its prompt to the agent.
 The page in the browser updates by itself after each change. Try each
 feature before you go on to the next part.
 
+**Part 1: Change the Page**
+
+- Feature 1: Filter buttons (All, Active, Done)
+- Feature 2: Clear completed
+- Feature 3: Edit a todo
+
+**Part 2: Add a Column to the Todos Table**
+
+- Feature 4: Due date
+- Feature 5: Priority
+
+**Part 3: Add a New Table**
+
+- Feature 6: Lists (like School and Work)
+- Feature 7: Display name
+
 ### Part 1: Change the Page
 
 These change only the app. The database stays the same. Pick one:
