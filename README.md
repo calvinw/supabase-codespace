@@ -135,17 +135,23 @@ feature before you go on to the next part.
 
 These change only the app. The database stays the same. Pick one:
 
+**Feature 1: Filter buttons**
+
 Paste this to your agent:
 
 ```default
 Add All, Active and Done buttons above the list so I can show only some of my todos.
 ```
 
+**Feature 2: Clear completed**
+
 Paste this to your agent:
 
 ```default
 Add a Clear completed button that deletes all my finished todos.
 ```
+
+**Feature 3: Edit a todo**
 
 Paste this to your agent:
 
@@ -157,11 +163,15 @@ Let me double-click a todo to change its text, and save the change.
 
 These need a new column in the `todos` table. Pick one:
 
+**Feature 4: Due date**
+
 Paste this to your agent:
 
 ```default
 Add a due date to each todo, and show overdue todos in red.
 ```
+
+**Feature 5: Priority**
 
 Paste this to your agent:
 
@@ -177,11 +187,15 @@ the new column.
 These need a new table that is linked to another table with a
 **foreign key**. Pick one:
 
+**Feature 6: Lists**
+
 Paste this to your agent:
 
 ```default
 Add a lists table so I can group my todos into lists like School and Work. Each todo belongs to one list, and each user only sees their own lists.
 ```
+
+**Feature 7: Display name**
 
 Paste this to your agent:
 
