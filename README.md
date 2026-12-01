@@ -22,6 +22,8 @@ a command, allow it.
 
 ## Step 1: Run the Starter App
 
+Paste this to your agent:
+
 ```default
 Start the todo app and give me the link. Then explain in a few sentences how the app is put together and where it saves my todos.
 ```
@@ -70,13 +72,19 @@ into any file in this repo. Anyone with them can use your Supabase account.
 
 ## Step 4: Add the Database and Real Accounts
 
+Paste this to your agent:
+
 ```default
 Check that I'm logged in to Supabase and link my Supabase project to this codespace.
 ```
 
+Paste this to your agent:
+
 ```default
 Create a todos table in my Supabase database where each user can only see and change their own todos. Explain what you did in plain words.
 ```
+
+Paste this to your agent:
 
 ```default
 Connect the app to Supabase: make sign up, sign in and sign out really work with email and password, and save each user's todos in the todos table. Then give me the link.
@@ -92,6 +100,8 @@ Connect the app to Supabase: make sign up, sign in and sign out really work with
    → todos** (every row has the `user_id` of the person it belongs to) and
    **Authentication → Users**.
 
+Paste this to your agent:
+
 ```default
 Explain how my app keeps each person's todos private, even though anyone can see the app's code in their browser.
 ```
@@ -103,7 +113,7 @@ can open it, sign up and keep a todo list.
 
 1. Turn it on (once): in your repo on GitHub, go to **Settings → Pages**,
    and under **Build and deployment → Source** choose **GitHub Actions**.
-2. Ask the agent:
+2. Paste this to your agent:
 
    ```default
    Save my changes, push them to GitHub, and tell me when my website is published and its link.
@@ -125,13 +135,19 @@ feature before you go on to the next part.
 
 These change only the app. The database stays the same. Pick one:
 
+Paste this to your agent:
+
 ```default
 Add All, Active and Done buttons above the list so I can show only some of my todos.
 ```
 
+Paste this to your agent:
+
 ```default
 Add a Clear completed button that deletes all my finished todos.
 ```
+
+Paste this to your agent:
 
 ```default
 Let me double-click a todo to change its text, and save the change.
@@ -141,9 +157,13 @@ Let me double-click a todo to change its text, and save the change.
 
 These need a new column in the `todos` table. Pick one:
 
+Paste this to your agent:
+
 ```default
 Add a due date to each todo, and show overdue todos in red.
 ```
+
+Paste this to your agent:
 
 ```default
 Add a priority (Low, Medium or High) to each todo, show it as a colored label, and put High priority todos first.
@@ -157,21 +177,29 @@ the new column.
 These need a new table that is linked to another table with a
 **foreign key**. Pick one:
 
+Paste this to your agent:
+
 ```default
 Add a lists table so I can group my todos into lists like School and Work. Each todo belongs to one list, and each user only sees their own lists.
 ```
+
+Paste this to your agent:
 
 ```default
 Add a profiles table where each user can set a display name, and show it in the header instead of their email.
 ```
 
-Afterwards, find the new table in the **Table Editor**, and ask the agent:
+Afterwards, find the new table in the **Table Editor**.
+
+Paste this to your agent:
 
 ```default
 Explain the new table: what its primary key is, what its foreign key points to, and how it keeps each person's data private.
 ```
 
 ### Publish Your Changes
+
+Paste this to your agent:
 
 ```default
 Save my changes, push them to GitHub, and tell me when my website is updated.
