@@ -117,13 +117,67 @@ so the same accounts work in both.
 
 ## Make It Better
 
-Tell the agent what to change, for example:
+Pick **one feature from each part** below and give its prompt to the agent.
+The page in the browser updates by itself after each change. Try each
+feature before you go on to the next part.
+
+### Part 1: Change the Page
+
+These change only the app. The database stays the same. Pick one:
+
+```default
+Add All, Active and Done buttons above the list so I can show only some of my todos.
+```
+
+```default
+Add a Clear completed button that deletes all my finished todos.
+```
+
+```default
+Let me double-click a todo to change its text, and save the change.
+```
+
+### Part 2: Add a Column to the Todos Table
+
+These need a new column in the `todos` table. Pick one:
 
 ```default
 Add a due date to each todo, and show overdue todos in red.
 ```
 
-The page in the browser updates by itself after each change.
+```default
+Add a priority (Low, Medium or High) to each todo, show it as a colored label, and put High priority todos first.
+```
+
+Afterwards, open **Table Editor → todos** in the Supabase dashboard and find
+the new column.
+
+### Part 3: Add a New Table
+
+These need a new table that is linked to another table with a
+**foreign key**. Pick one:
+
+```default
+Add a lists table so I can group my todos into lists like School and Work. Each todo belongs to one list, and each user only sees their own lists.
+```
+
+```default
+Add a profiles table where each user can set a display name, and show it in the header instead of their email.
+```
+
+Afterwards, find the new table in the **Table Editor**, and ask the agent:
+
+```default
+Explain the new table: what its primary key is, what its foreign key points to, and how it keeps each person's data private.
+```
+
+### Publish Your Changes
+
+```default
+Save my changes, push them to GitHub, and tell me when my website is updated.
+```
+
+Open your website and check that all three features work there too.
 
 ## Running the App Again
 
