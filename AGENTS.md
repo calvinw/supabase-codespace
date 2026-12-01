@@ -93,9 +93,7 @@ them:
 4. Come back and type `done`.
 
 Never run plain `supabase login` (it waits for a browser and times out). If
-`supabase` is missing, it can be installed from the
-[Supabase CLI releases](https://github.com/supabase/cli/releases) (the
-`linux` `.deb` or `.tar.gz` for this machine's processor).
+`supabase` is missing, install it with `bash .devcontainer/install-supabase.sh`.
 
 Then, from the repo root:
 
