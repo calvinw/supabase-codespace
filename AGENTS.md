@@ -229,3 +229,22 @@ no Supabase redirect settings are needed.
 When the student asks for changes ("make the button pink", "add a due
 date"), make them in `app/` (and a new migration if the database needs a new
 column), check with `npm run build`, and tell them to look at the page.
+
+The README's **Make It Better** has three parts: a page-only change, a new
+column in `todos`, and a new table. For a new table, write one new
+migration that:
+
+- gives it a primary key, and links it with a foreign key: a `lists` table
+  has `user_id uuid not null default auth.uid() references auth.users (id)
+  on delete cascade`, and `todos` gets a `list_id` column that `references
+  public.lists (id) on delete cascade`; a `profiles` table uses `id uuid
+  primary key references auth.users (id) on delete cascade` and a
+  `display_name` column.
+- turns on row level security and adds policies like the `todos` ones, so
+  each user can only see and change their own rows (for `profiles`, compare
+  `auth.uid()` with `id`).
+
+Keep existing todos working: if `list_id` is required, give existing users
+a default list, or allow it to be empty. Put the new data functions in
+`src/lib/` next to `todos.js`. Explain the primary key and the foreign key
+in plain words when you're done.
